@@ -1,0 +1,47 @@
+{
+  "common": {
+    "glue_version": "4.0",
+    "worker_type": "G.1X",
+    "timeout_minutes": 120,
+    "max_retries": 1,
+    "bookmark_option": "job-bookmark-enable"
+  },
+  "bronze_to_silver": {
+    "orders_shipments": {
+      "number_of_workers": 5,
+      "script": "bronze_to_silver/orders_shipments.py"
+    },
+    "inventory_warehouse": {
+      "number_of_workers": 5,
+      "script": "bronze_to_silver/inventory_warehouse.py"
+    },
+    "fleet_routes": {
+      "number_of_workers": 5,
+      "script": "bronze_to_silver/fleet_routes.py"
+    }
+  },
+  "silver_to_gold": {
+    "delivery_performance": {
+      "number_of_workers": 10,
+      "script": "silver_to_gold/delivery_performance.py"
+    },
+    "inventory_analytics": {
+      "number_of_workers": 10,
+      "script": "silver_to_gold/inventory_analytics.py"
+    },
+    "fleet_utilization": {
+      "number_of_workers": 10,
+      "script": "silver_to_gold/fleet_utilization.py"
+    },
+    "operational_summary": {
+      "number_of_workers": 5,
+      "timeout_minutes": 60,
+      "script": "silver_to_gold/operational_summary.py"
+    }
+  },
+  "workflow": {
+    "schedule": "cron(0 2 * * ? *)",
+    "event_batch_size": 10,
+    "event_batch_window_seconds": 900
+  }
+}

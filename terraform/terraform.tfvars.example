@@ -1,0 +1,6 @@
+aws_region               = "us-east-1"
+environment              = "dev"
+redshift_master_password = "CHANGE_ME_StrongP@ss123"
+alert_email              = "ops-team@example.com"
+vpc_cidr                 = "10.0.0.0/16"
+tableau_cidr_blocks      = ["10.0.0.0/8"]

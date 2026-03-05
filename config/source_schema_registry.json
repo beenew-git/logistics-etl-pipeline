@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "description": "Expected schemas for incoming CSV files from source database",
+  "entities": {
+    "orders": {
+      "columns": [
+        "order_id", "customer_id", "order_date", "order_status",
+        "total_amount", "currency", "shipping_address", "billing_address",
+        "payment_method", "notes"
+      ],
+      "delimiter": ",",
+      "has_header": true,
+      "encoding": "utf-8"
+    },
+    "shipments": {
+      "columns": [
+        "shipment_id", "order_id", "carrier_id", "tracking_number",
+        "ship_date", "estimated_delivery", "actual_delivery", "delivery_status",
+        "origin_warehouse_id", "destination_address", "weight_kg",
+        "dimensions", "shipping_cost", "signature_required"
+      ],
+      "delimiter": ",",
+      "has_header": true,
+      "encoding": "utf-8"
+    },
+    "inventory": {
+      "columns": [
+        "inventory_id", "product_id", "warehouse_id", "quantity_on_hand",
+        "quantity_reserved", "quantity_available", "reorder_point",
+        "reorder_quantity", "unit_cost", "last_counted_date"
+      ],
+      "delimiter": ",",
+      "has_header": true,
+      "encoding": "utf-8"
+    },
+    "warehouses": {
+      "columns": [
+        "warehouse_id", "warehouse_name", "address", "city", "state",
+        "country", "postal_code", "capacity_sqft", "warehouse_type",
+        "manager_name", "phone", "is_active"
+      ],
+      "delimiter": ",",
+      "has_header": true,
+      "encoding": "utf-8"
+    },
+    "inventory_movements": {
+      "columns": [
+        "movement_id", "product_id", "warehouse_id", "movement_type",
+        "quantity", "reference_id", "movement_date", "performed_by", "notes"
+      ],
+      "delimiter": ",",
+      "has_header": true,
+      "encoding": "utf-8"
+    },
+    "vehicles": {
+      "columns": [
+        "vehicle_id", "vehicle_type", "license_plate", "make", "model",
+        "year", "capacity_kg", "fuel_type", "current_status",
+        "last_maintenance", "next_maintenance", "assigned_driver_id",
+        "gps_tracker_id"
+      ],
+      "delimiter": ",",
+      "has_header": true,
+      "encoding": "utf-8"
+    },
+    "routes": {
+      "columns": [
+        "route_id", "vehicle_id", "driver_id", "origin_location",
+        "destination_location", "planned_departure", "actual_departure",
+        "planned_arrival", "actual_arrival", "distance_km",
+        "fuel_consumed", "route_status", "num_stops"
+      ],
+      "delimiter": ",",
+      "has_header": true,
+      "encoding": "utf-8"
+    },
+    "drivers": {
+      "columns": [
+        "driver_id", "driver_name", "license_number", "license_expiry",
+        "phone", "email", "hire_date", "employment_status", "certifications"
+      ],
+      "delimiter": ",",
+      "has_header": true,
+      "encoding": "utf-8"
+    }
+  }
+}
