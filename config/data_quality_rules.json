@@ -1,0 +1,97 @@
+{
+  "orders": {
+    "not_null_columns": ["order_id", "customer_id", "order_date"],
+    "enum_checks": {
+      "order_status": ["PENDING", "CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED"],
+      "currency": ["USD", "EUR", "GBP", "INR", "CAD", "AUD", "JPY", "CNY"],
+      "payment_method": ["CREDIT_CARD", "DEBIT_CARD", "WIRE", "COD", "DIGITAL_WALLET"]
+    },
+    "range_checks": {
+      "total_amount": {"min": 0}
+    },
+    "dedup_key": ["order_id"],
+    "dedup_order_column": "_ingestion_timestamp"
+  },
+  "shipments": {
+    "not_null_columns": ["shipment_id", "order_id", "tracking_number"],
+    "enum_checks": {
+      "delivery_status": ["PENDING", "IN_TRANSIT", "OUT_FOR_DELIVERY", "DELIVERED", "FAILED", "RETURNED"]
+    },
+    "range_checks": {
+      "weight_kg": {"min": 0},
+      "shipping_cost": {"min": 0}
+    },
+    "dedup_key": ["shipment_id"],
+    "dedup_order_column": "_ingestion_timestamp"
+  },
+  "inventory": {
+    "not_null_columns": ["inventory_id", "product_id", "warehouse_id"],
+    "range_checks": {
+      "quantity_on_hand": {"min": 0},
+      "quantity_reserved": {"min": 0},
+      "unit_cost": {"min": 0}
+    },
+    "dedup_key": ["inventory_id", "product_id", "warehouse_id"],
+    "dedup_order_column": "_ingestion_timestamp"
+  },
+  "warehouses": {
+    "not_null_columns": ["warehouse_id", "warehouse_name"],
+    "enum_checks": {
+      "warehouse_type": ["DISTRIBUTION_CENTER", "FULFILLMENT", "COLD_STORAGE", "CROSS_DOCK"]
+    },
+    "range_checks": {
+      "capacity_sqft": {"min": 0}
+    },
+    "dedup_key": ["warehouse_id"],
+    "dedup_order_column": "_ingestion_timestamp"
+  },
+  "inventory_movements": {
+    "not_null_columns": ["movement_id", "product_id", "warehouse_id", "movement_date"],
+    "enum_checks": {
+      "movement_type": ["INBOUND", "OUTBOUND", "TRANSFER", "ADJUSTMENT"]
+    },
+    "dedup_key": ["movement_id"],
+    "dedup_order_column": "_ingestion_timestamp"
+  },
+  "vehicles": {
+    "not_null_columns": ["vehicle_id", "license_plate"],
+    "enum_checks": {
+      "vehicle_type": ["TRUCK", "VAN", "SEMI", "MOTORCYCLE", "DRONE"],
+      "fuel_type": ["DIESEL", "GASOLINE", "ELECTRIC", "HYBRID", "CNG"],
+      "current_status": ["ACTIVE", "MAINTENANCE", "RETIRED", "IDLE"]
+    },
+    "range_checks": {
+      "year": {"min": 1990, "max": 2030},
+      "capacity_kg": {"min": 0}
+    },
+    "dedup_key": ["vehicle_id"],
+    "dedup_order_column": "_ingestion_timestamp"
+  },
+  "routes": {
+    "not_null_columns": ["route_id", "vehicle_id", "driver_id", "origin_location", "destination_location", "planned_departure"],
+    "enum_checks": {
+      "route_status": ["PLANNED", "IN_PROGRESS", "COMPLETED", "CANCELLED"]
+    },
+    "range_checks": {
+      "distance_km": {"min": 0},
+      "fuel_consumed": {"min": 0}
+    },
+    "dedup_key": ["route_id"],
+    "dedup_order_column": "_ingestion_timestamp"
+  },
+  "drivers": {
+    "not_null_columns": ["driver_id", "driver_name", "license_number"],
+    "enum_checks": {
+      "employment_status": ["ACTIVE", "ON_LEAVE", "TERMINATED"]
+    },
+    "dedup_key": ["driver_id"],
+    "dedup_order_column": "_ingestion_timestamp"
+  },
+  "global_settings": {
+    "max_rejection_rate_percent": 5,
+    "date_formats": {
+      "timestamp": "yyyy-MM-dd HH:mm:ss",
+      "date": "yyyy-MM-dd"
+    }
+  }
+}
